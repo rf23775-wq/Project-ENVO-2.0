@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-gold: #D4AF37;
+  --color-gold-light: #F9E79F;
+  --color-gold-dark: #9A7D0A;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-white font-sans antialiased selection:bg-gold/30 selection:text-gold min-h-screen;
+    background-image: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #050505 100%);
+  }
+}
+
+.gold-text-gradient {
+  @apply text-[#D4AF37];
+}
+
+.glass-card {
+  @apply bg-[#111] border border-white/10 rounded-2xl;
+}
+
+.action-card {
+  @apply bg-[#111] border border-white/10 rounded-2xl transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#1a1a1a];
+}
+
+.icon-container {
+  @apply w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/20 transition-transform duration-300;
+}
+
+.icon-container svg {
+  @apply stroke-[#D4AF37];
+}
+
+.premium-button {
+  @apply relative overflow-hidden transition-all duration-300 active:scale-95;
+}
+
+.premium-button::after {
+  content: "";
+  @apply absolute inset-0 bg-white/10 opacity-0 transition-opacity duration-300;
+}
+
+.premium-button:hover::after {
+  @apply opacity-100;
+}
